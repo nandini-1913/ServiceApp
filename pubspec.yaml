@@ -1,4 +1,4 @@
-name: service_ble_app
+name: ble_valve
 description: "A bluetooth application for service personnel to config the smart gas meter."
 
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev

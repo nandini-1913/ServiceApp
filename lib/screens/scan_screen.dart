@@ -49,12 +49,18 @@ class _ScanScreenState extends State<ScanScreen>
     }
   }
 
+
   Future<void> _initBle() async {
     if (_bleInitializing) return;
     _bleInitializing = true;
 
     try {
       final bleProvider = context.read<BleProvider>();
+
+      // 🔑 ADD THIS
+      await bleProvider.stopScan();
+      await Future.delayed(const Duration(seconds: 1));
+
       await bleProvider.initBle();
 
       final locationPerm = await Permission.locationWhenInUse.request();
